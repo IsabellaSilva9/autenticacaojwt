@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Página do Grupo</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <h1>
+                Exercício de autenticação JWT
+            </h1>
+
+        </header>
+
+        <article>
+
+            <img
+                src="./img/image.png"
+                alt="Foto do grupo"
+            >
+
+        </article>
+
+        <footer>
+
+            Página elaborada por Thiago Almeida
+
+        </footer>
+
+        <button id="logout-button">
+            Sair
+        </button>
+
+    </div>
+
+    <script>
+
+        const token =
+            localStorage.getItem('jwt-token');
+
+        if (!token) {
+
+            window.location.href =
+                'index.html';
+
+        }
+
+        fetch('http://localhost:3000/grupo', {
+
+            headers: {
+                'Authorization':
+                    `Bearer ${token}`
+            }
+
+        })
+        .then(response => {
+
+            if (!response.ok) {
+
+                localStorage.removeItem(
+                    'jwt-token'
+                );
+
+                window.location.href =
+                    'index.html';
+
+            }
+
+        });
+
+        document
+            .getElementById('logout-button')
+            .addEventListener('click', () => {
+
+                localStorage.removeItem(
+                    'jwt-token'
+                );
+
+                window.location.href =
+                    'index.html';
+
+            });
+
+    </script>
+
+</body>
+</html>
